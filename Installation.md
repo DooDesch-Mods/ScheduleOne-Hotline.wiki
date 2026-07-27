@@ -9,13 +9,12 @@ in automatically.
 
 1. Install **MelonLoader 0.7.3** for Schedule I (IL2CPP).
 2. Drop **`Hotline.dll`** into your Schedule I `Mods/` folder.
-3. (Optional) Install **Mod Manager & Phone App** for the in-game settings UI.
 
 Hotline has no other hard dependency - it does not use S1API.
 
 ## Settings
 
-In the Mod Manager & Phone App UI, or `UserData/MelonPreferences.cfg` under `Hotline_01_Main`:
+In `UserData/MelonPreferences.cfg` under `Hotline_01_Main`:
 
 | Setting | Default | What it does |
 |---|---|---|

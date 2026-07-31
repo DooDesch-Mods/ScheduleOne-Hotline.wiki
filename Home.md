@@ -11,6 +11,7 @@ other mods plug into, and a compatibility layer that works even for mods that ne
 
 - **[Installation](Installation)** - install Hotline and its one dependency.
 - **[Modder API](Modder-API)** - give your mod a panel in the overlay (zero-overhead no-op when Hotline is absent).
+- **[Sliders](Sliders)** - expose a value as a draggable track, and the id collision to avoid.
 - **[Auto-Intercepted Hotkeys](How-It-Works)** - how Hotline catches other mods' function keys, and the optional full takeover.
 - **[Console Commands](Console-Commands)** - drive the overlay, panels and hotkeys from the in-game console.
 

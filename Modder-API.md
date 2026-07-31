@@ -22,6 +22,7 @@ Hud.RegisterPanel("MyMod", "My Mod")
    .Text(() => "queue = " + _queue.Count)                  // a free, multi-line readout
    .Action("Reload", Reload)                               // a button (replaces a debug hotkey)
    .Toggle("Verbose", () => _verbose, v => _verbose = v)   // an on/off control
+   .Slider("batch size", 1, 64, () => _batch, v => _batch = (int)v, 1)   // a draggable value
    .Hotkey("Reload", HotlineKey.F8, Reload)                // an optional central hotkey (Hotline polls it)
    .Log();                                                 // show this panel's log channel
 ```
@@ -32,24 +33,30 @@ That is the whole UI - no `OnGUI`, no uGUI, no per-mod hotkey. The player opens 
 ## The builder
 
 - `.Text(Func<string>)` - a multi-line readout, polled by Hotline a few times a second.
+- `.Image(Func<int[]>)` - raw ARGB pixels (`{ width, height, argb0, argb1, ... }`) drawn in the panel, e.g. a QR
+  code. Return null or an empty array for "nothing to show".
 - `.Action(string label, Action run)` - a button; runs on the Unity main thread when clicked.
 - `.Toggle(string label, Func<bool> get, Action<bool> set)` - an on/off control.
+- `.Slider(string label, double min, double max, Func<double> get, Action<double> set, double step = 0, string unit = null)` -
+  a draggable value. Hotline clamps to the range and snaps to the step before your setter sees it. See
+  **[Sliders](Sliders)**, including the id collision that eats controls.
 - `.Hotkey(string label, HotlineKey key, Action run)` - bind a key centrally; Hotline owns the polling and flags
   conflicts. Pass `HotlineKey.None` to skip the key.
 - `.Log()` - show this panel's log channel; send lines with `.Write("...")` or `Hud.Log("MyMod", "...")`.
 
-The lower-level static calls (`Hud.RegisterPanel/RegisterAction/RegisterToggle/RegisterText/RegisterHotkey/Log`)
+The lower-level static calls
+(`Hud.RegisterPanel/RegisterAction/RegisterToggle/RegisterSlider/RegisterText/RegisterImage/RegisterHotkey/Log`)
 exist too if you prefer them to the builder.
 
 ## Already using a raw function key?
 
 If your mod polls a raw `Input.GetKeyDown(KeyCode.Fx)`, Hotline auto-detects it and adds a button for it to your
 panel anyway (see [Auto-Intercepted Hotkeys](How-It-Works)). Registering a panel as above is the clean way and
-gives you text, toggles and a log on top.
+gives you text, toggles, sliders and a log on top.
 
 ## Rules
 
-- Call from the **Unity main thread**. Action/toggle/text delegates are invoked by Hotline on the main thread, so
-  they may safely touch game objects.
+- Call from the **Unity main thread**. Action/toggle/slider/text delegates are invoked by Hotline on the main
+  thread, so they may safely touch game objects.
 - Use your mod name as the panel id so an auto-detected hotkey lands in the same panel.
 - Every call is a no-op when Hotline is absent; there is no hard dependency.
